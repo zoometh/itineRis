@@ -18,9 +18,17 @@ Imports:
   visNetwork,
   collapsibleTree,
   leaflet,
-	DescTools
+	DescTools,
+	hash,
+  openxlsx,
+  FactoMineR,
+  ggrepel,
+  RColorBrewer,
+  ggplot2,
+  DT,
+  shiny
 Suggests: 
     knitr,
     rmarkdown
 VignetteBuilder: knitr
-BugsReport: https://github.com/zoometh/usewear/issues
+BugsReport: https://github.com/zoometh/itineRis/issues

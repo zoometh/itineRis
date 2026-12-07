@@ -144,7 +144,7 @@ Create an interactive leaflet map of mines
 
 ```
 d <- hash::hash()
-d <- read_mines(d = d,
+d <- read_coords(d = d,
                 df.path = "C:/Rprojects/itineRis/results/Coordinates-mines_Thomas Huet.xlsx")
 map_leaflet(d = d,
             d.coords = "mines.coords",

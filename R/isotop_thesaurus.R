@@ -20,7 +20,7 @@ isotop_thesaurus <- function(path.thes = "https://raw.githubusercontent.com/zoom
                              as.list = FALSE,
                              verbose = TRUE){
   if(verbose){print("Read the thesaurus")}
-  thes.isotop <- read.csv2(path.thes, sep = ",")
+  thes.isotop <- read.csv2(path.thes, sep = ",", fill = TRUE)
   if(as.list){
     all.values <- as.vector(as.matrix(thes.isotop))
     sel.values <- all.values[!all.values %in% '']

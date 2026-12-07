@@ -2,7 +2,7 @@
 #'
 #' @name isotop_ca
 #'
-#' @description Correspondance Analysis on isotopes, chemical components, or elements data. Inspired by the `zoo_ca()` function of the R package `zoowork`
+#' @description Correspondance Analysis on isotopes, chemical components, or elements data. Inspired by the `zoo_ca()` function of the archived R package `zoowork`
 #'
 #' @param df.iso a dataframe with isotop results
 #' @param col.group the column name of the sample group (a site, a culture, etc.). Default: NA. Will only affect the symbol color by overwriting the `color.def.ind` variable.
@@ -57,12 +57,21 @@ isotop_ca <- function(df.iso = "https://raw.githubusercontent.com/zoometh/itineR
     dfisotops <- read.csv2(df.iso, sep = ",", row.names = 1)
   }
   # rm column with NA (?)
+  # dfisotops <- dfisotops %>%
+    # dplyr::select_if(~ !any(is.na(.)))
+  # rm column with NA (?) — warn about dropped columns
+  na_cols <- names(dfisotops)[vapply(dfisotops, function(x) any(is.na(x)), logical(1))]
+  if (length(na_cols) > 0) {
+    warning("Dropped column(s) containing NA value(s): ",
+            paste(na_cols, collapse = ", "),
+            call. = FALSE)
+  }
   dfisotops <- dfisotops %>%
     dplyr::select_if(~ !any(is.na(.)))
   # intersect the colnames from the df and the thesaurus to find the correct columns if df
   thes <- isotop_thesaurus(as.list = T)
   measured.isotops <- intersect(colnames(dfisotops), thes)
-  if(is.na(iso.preselect)){
+  if (all(is.na(iso.preselect))){
     # user's choice
     indexes <- 1:length(measured.isotops)
     isotop_list <- paste0(indexes, ": ", measured.isotops)
@@ -102,7 +111,13 @@ isotop_ca <- function(df.iso = "https://raw.githubusercontent.com/zoometh/itineR
     # if individuals are grouped
     unq.groups <- unique(dfisotops[ , col.group])
     n.groups <- length(unq.groups)
-    unq.groups.col <- RColorBrewer::brewer.pal(n.groups, "Set1")[1:n.groups]
+    if (n.groups >= 3) {
+      unq.groups.col <- RColorBrewer::brewer.pal(n.groups, "Set1")[1:n.groups]
+    } else {
+      # fallback palette for 1 or 2 groups
+      fallback <- c("#E41A1C", "#377EB8", "#4DAF4A")
+      unq.groups.col <- fallback[1:n.groups]
+    }
     df.grp.colors <- data.frame(grp.name = unq.groups,
                                 colors = unq.groups.col)
     df.grp.colors <- merge(dfisotops, df.grp.colors,
@@ -165,9 +180,9 @@ isotop_ca <- function(df.iso = "https://raw.githubusercontent.com/zoometh/itineR
                              segment.alpha = 0.5,
                              max.overlaps = Inf) +
     ggplot2::geom_hline(yintercept = 0, linetype = "dashed",
-                        size = 0.2, alpha = 0.3) +
+                        linewidth = 0.2, alpha = 0.3) +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed",
-                        size = 0.2, alpha = 0.3) +
+                        linewidth = 0.2, alpha = 0.3) +
     ggplot2::geom_text(data = df.ca.perc,
                        mapping = ggplot2::aes(x = 0, y = -Inf,
                                               label = paste0(perCA1,"%")),
@@ -185,13 +200,13 @@ isotop_ca <- function(df.iso = "https://raw.githubusercontent.com/zoometh/itineR
     ggplot2::theme(axis.text = ggplot2::element_text(size = 5),
                    axis.title.x = ggplot2::element_text(size = 8),
                    axis.title.y = ggplot2::element_text(size = 8)) +
-    ggplot2::theme(axis.ticks = ggplot2::element_line(size = 0.2)) +
+    ggplot2::theme(axis.ticks = ggplot2::element_line(linewidth = 0.2)) +
     ggplot2::theme(legend.position = "none") +
     ggplot2::theme(strip.text.x = ggplot2::element_text(size = 8),
                    strip.text.y = ggplot2::element_blank()) +
     ggplot2::theme(panel.border = ggplot2::element_rect(colour = 'black',
                                                         fill = NA,
-                                                        size = 0.2)) +
+                                                        linewidth = 0.2)) +
     ggplot2::theme(panel.background = ggplot2::element_rect(fill = 'transparent')) +
     ggplot2::theme(panel.spacing.y = ggplot2::unit(0, "lines")) +
     # ggplot2::scale_x_continuous(limits = CA1_interval, expand = c(0, 0)) +
