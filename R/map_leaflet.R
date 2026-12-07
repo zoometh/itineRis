@@ -1,6 +1,6 @@
 #' Create an HTML interactive map for the site distribution
 #' @name map_leaflet
-#' @description
+#' @description Create an HTML interactive map for the site distribution
 #'
 #' @param d a hash dictionnary-like object to store the data. By default NA
 #' @param df.path the path to the dataframe. This dataframe must have at least three columns: one for the site name (by defaut 'site'), two for the coordinates (by default, 'x' and 'y'). By default NA, then will read the `d` variable

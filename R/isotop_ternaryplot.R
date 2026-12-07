@@ -4,7 +4,7 @@
 #'
 #' @description Create an interactive ternary plot from a dataset, whether fully interactive (R Shiny + Plotly) or partly interactive (Plotly)
 #'
-#' @param df a dataframe with isotop values.
+#' @param df a dataframe with isotop, oxyde, elemental values.
 #' @param shiny if TRUE (Default), interactive (Shiny)
 #' @param export.plot if TRUE will export.
 #' @param verbose if TRUE, print messages.
@@ -57,7 +57,7 @@
 #'
 #' @export
 #'
-isotop_ternaryplot <- function(df = NA,
+isotop_ternaryplot <- function(df = "https://raw.githubusercontent.com/zoometh/itineRis/main/inst/extdata/xrf_majors.csv",
                                run.shiny = TRUE,
                                export.plot = FALSE,
                                outDir = paste0(system.file(package = 'itineRis'), "/results"),
@@ -75,8 +75,8 @@ isotop_ternaryplot <- function(df = NA,
     library(dplyr)
 
 
-    df.iso <- "C:/Users/Thomas Huet/Desktop/Shadreck data/XRF_Majors.csv"
-    dfisotops <- read.csv2(df.iso, sep = ";", row.names = 1)
+    # dfisotops <- read.csv2(df, sep = ",", row.names = 1)
+    dfisotops <- read.csv(df, row.names = 1)
     # clean dataset
     dfisotops <- dfisotops %>%
       select_if(~ !any(is.na(.)))
@@ -92,7 +92,7 @@ isotop_ternaryplot <- function(df = NA,
       pad = 20
     )
 
-    shinyApp(
+    return(shinyApp(
       ui <- fluidPage(
         br(), br(), br(), br(), br(), br(), br(), br(),
         tabPanel("Single", fluid = TRUE,
@@ -231,6 +231,7 @@ isotop_ternaryplot <- function(df = NA,
           })
         })
       }
+    )
     )
     # shinyApp(ui, server, options=c(shiny.launch.browser = .rs.invokeShinyPaneViewer))
   }

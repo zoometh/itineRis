@@ -5,8 +5,8 @@
 \title{Read the thesaurus of authoritative labels for chemistry variables}
 \usage{
 isotop_thesaurus(
- 
-    path.thes = "https://raw.githubusercontent.com/zoometh/itineRis/main/inst/extdata/isotops_thesaurus.csv",
+  path.thes =
+    "https://raw.githubusercontent.com/zoometh/itineRis/main/inst/extdata/isotops_thesaurus.csv",
   as.list = FALSE,
   verbose = TRUE
 )

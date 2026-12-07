@@ -5,8 +5,8 @@
 \title{Correspondance Analysis on isotopes, chemical components, or elements.}
 \usage{
 isotop_ca(
- 
-    df.iso = "https://raw.githubusercontent.com/zoometh/itineRis/main/inst/extdata/example_1.csv",
+  df.iso =
+    "https://raw.githubusercontent.com/zoometh/itineRis/main/inst/extdata/example_1.csv",
   iso.preselect = NA,
   num_column = "num",
   col.group = NA,
@@ -51,7 +51,7 @@ isotop_ca(
 a gglot with the different CA by period
 }
 \description{
-Correspondance Analysis on isotopes, chemical components, or elements data. Inspired by the `zoo_ca()` function of the R package `zoowork`
+Correspondance Analysis on isotopes, chemical components, or elements data. Inspired by the `zoo_ca()` function of the archived R package `zoowork`
 }
 \examples{
 
