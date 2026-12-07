@@ -75,7 +75,8 @@ isotop_ternaryplot <- function(df = "https://raw.githubusercontent.com/zoometh/i
     library(dplyr)
 
 
-    dfisotops <- read.csv2(df, sep = ";", row.names = 1)
+    # dfisotops <- read.csv2(df, sep = ",", row.names = 1)
+    dfisotops <- read.csv(df, row.names = 1)
     # clean dataset
     dfisotops <- dfisotops %>%
       select_if(~ !any(is.na(.)))
@@ -91,7 +92,7 @@ isotop_ternaryplot <- function(df = "https://raw.githubusercontent.com/zoometh/i
       pad = 20
     )
 
-    shinyApp(
+    return(shinyApp(
       ui <- fluidPage(
         br(), br(), br(), br(), br(), br(), br(), br(),
         tabPanel("Single", fluid = TRUE,
@@ -230,6 +231,7 @@ isotop_ternaryplot <- function(df = "https://raw.githubusercontent.com/zoometh/i
           })
         })
       }
+    )
     )
     # shinyApp(ui, server, options=c(shiny.launch.browser = .rs.invokeShinyPaneViewer))
   }
