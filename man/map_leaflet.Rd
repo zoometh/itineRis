@@ -33,7 +33,7 @@ map_leaflet(
 a leaflet interactive map
 }
 \description{
-
+Create an HTML interactive map for the site distribution
 }
 \examples{
 

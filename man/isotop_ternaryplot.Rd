@@ -5,7 +5,8 @@
 \title{Create an interactive ternary plot from a dataset}
 \usage{
 isotop_ternaryplot(
-  df = NA,
+  df =
+    "https://raw.githubusercontent.com/zoometh/itineRis/main/inst/extdata/xrf_majors.csv",
   run.shiny = TRUE,
   export.plot = FALSE,
   outDir = paste0(system.file(package = "itineRis"), "/results"),
@@ -14,7 +15,7 @@ isotop_ternaryplot(
 )
 }
 \arguments{
-\item{df}{a dataframe with isotop values.}
+\item{df}{a dataframe with isotop, oxyde, elemental values.}
 
 \item{export.plot}{if TRUE will export.}
 
